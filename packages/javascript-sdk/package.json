@@ -1,6 +1,6 @@
 {
   "name": "universal-password-engine",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "description": "Drop-in, privacy-first JavaScript SDK for local password-quality evaluation.",
   "license": "MIT",
   "type": "module",

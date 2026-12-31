@@ -4,14 +4,83 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      publish_npm:
+        description: 'Publish packages to npm (requires npm Trusted Publishing OIDC or NPM_TOKEN)'
+        type: boolean
+        default: false
+      dist_tag:
+        description: 'npm dist-tag (use next for prereleases)'
+        type: string
+        default: 'next'
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
-  release:
+  verify:
+    name: Verify Release Artifacts
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Quality gate
+        run: |
+          pnpm run typecheck
+          pnpm run lint
+          pnpm run test
+          pnpm run build
+          pnpm run package:wordpress
+          pnpm audit --prod --audit-level=high
+
+      - name: Upload WordPress plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-password-engine-wordpress
+          path: plugins/wordpress/dist/universal-password-engine.zip
+
+  github-release:
+    name: Create GitHub Release
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: universal-password-engine-wordpress
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/universal-password-engine.zip
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+
+  publish-npm:
+    name: Publish to npm (OIDC Provenance)
+    needs: verify
+    if: (startsWith(github.ref, 'refs/tags/v') || inputs.publish_npm == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    environment: npm-publish
     steps:
       - uses: actions/checkout@v4
 
@@ -28,28 +97,30 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Verify
-        run: |
-          pnpm run typecheck
-          pnpm run lint
-          pnpm run test
-          pnpm run build
-          pnpm run package:wordpress
+      - name: Build packages
+        run: pnpm run build:packages
 
-      - name: Publish packages to npm (requires NPM_TOKEN secret)
-        if: env.NPM_TOKEN != ''
+      - name: Determine npm dist-tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "dist_tag=${{ inputs.dist_tag }}" >> "$GITHUB_OUTPUT"
+          elif echo "${{ github.ref_name }}" | grep -q "-"; then
+            echo "dist_tag=next" >> "$GITHUB_OUTPUT"
+          else
+            echo "dist_tag=latest" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish verified packages with provenance
         env:
+          # Supports npm Trusted Publishing (OIDC) without storing NPM_TOKEN.
+          # If using a granular automation token instead, store it in GitHub secret NPM_TOKEN.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          pnpm --filter @universal-password-engine/core publish --access public --no-git-checks --provenance
-          pnpm --filter universal-password-engine publish --access public --no-git-checks --provenance
-          pnpm --filter @universal-password-engine/web-component publish --access public --no-git-checks --provenance
-          pnpm --filter @universal-password-engine/react publish --access public --no-git-checks --provenance
-          pnpm --filter @universal-password-engine/vue publish --access public --no-git-checks --provenance
-
-      - name: Create GitHub Release with WordPress ZIP
-        uses: softprops/action-gh-release@v2
-        with:
-          files: plugins/wordpress/dist/universal-password-engine.zip
-          generate_release_notes: true
+          TAG="${{ steps.tag.outputs.dist_tag }}"
+          echo "Publishing with dist-tag: $TAG"
+          pnpm --filter @universal-password-engine/core publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter universal-password-engine publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @universal-password-engine/web-component publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @universal-password-engine/react publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @universal-password-engine/vue publish --access public --no-git-checks --provenance --tag "$TAG"

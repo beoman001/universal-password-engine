@@ -1,6 +1,6 @@
 {
   "name": "@universal-password-engine/web-component",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "description": "Framework-independent accessible <upe-password-field> Web Component powered by Universal Password Engine.",
   "license": "MIT",
   "type": "module",

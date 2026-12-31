@@ -1,6 +1,6 @@
 {
   "name": "universal-password-engine-monorepo",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "description": "One Engine. Every Website. Better Password Experiences.",

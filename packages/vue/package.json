@@ -1,6 +1,6 @@
 {
   "name": "@universal-password-engine/vue",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "description": "Vue 3 composables and accessible components powered by Universal Password Engine.",
   "license": "MIT",
   "type": "module",

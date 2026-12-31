@@ -1,6 +1,6 @@
 {
   "name": "@universal-password-engine/react",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "description": "React hooks and accessible components powered by Universal Password Engine.",
   "license": "MIT",
   "type": "module",
