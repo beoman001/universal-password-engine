@@ -1,5 +1,5 @@
 {
-  "name": "universal-password-engine",
+  "name": "@beoman001/javascript-sdk",
   "version": "1.0.0-rc.1",
   "description": "Drop-in, privacy-first JavaScript SDK for local password-quality evaluation.",
   "license": "MIT",
@@ -44,6 +44,6 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@universal-password-engine/core": "workspace:*"
+    "@beoman001/core": "workspace:*"
   }
 }

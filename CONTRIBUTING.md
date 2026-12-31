@@ -5,7 +5,7 @@ Thank you for considering contributing to **Universal Password Engine (UPE)**!
 ## Core Principles
 
 1. **Privacy First**: No pull request may introduce network calls, analytics, storage writes (`localStorage`, `sessionStorage`, `cookies`, `indexedDB`), console logging of password data, or retention of raw password strings beyond the immediate evaluation call.
-2. **Single Shared Core**: All integrations (JavaScript SDK, Web Component, React, Vue, WordPress) must reuse `@universal-password-engine/core` rather than duplicating password evaluation logic.
+2. **Single Shared Core**: All integrations (JavaScript SDK, Web Component, React, Vue, WordPress) must reuse `@beoman001/core` rather than duplicating password evaluation logic.
 3. **Accessibility**: All UI components must target WCAG 2.2 AA (keyboard navigation, ARIA live announcements, labels, contrast, non-color-only indicators, reduced motion).
 4. **Honest Security**: Do not claim scientific precision for strength scores, and never imply client-side validation replaces server-side policy enforcement or password hashing.
 

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { PasswordField } from '@universal-password-engine/react';
+import { PasswordField } from '@beoman001/react';
 
 function ControlledWrapper({ onEvaluate }: { onEvaluate?: (valid: boolean) => void }) {
   const [value, setValue] = useState('');

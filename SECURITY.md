@@ -5,7 +5,7 @@
 Universal Password Engine (UPE) is a **client-side, privacy-first password-quality evaluation library**.
 
 ### What UPE guarantees
-- Raw passwords are evaluated strictly in browser memory by `@universal-password-engine/core`.
+- Raw passwords are evaluated strictly in browser memory by `@beoman001/core`.
 - The core engine makes **zero** network requests (`fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, `EventSource`).
 - The core engine writes **zero** data to `localStorage`, `sessionStorage`, `indexedDB`, or cookies.
 - Evaluation results, feedback messages, and error strings **never** contain the raw password or matched password substrings.

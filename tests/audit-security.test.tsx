@@ -5,15 +5,15 @@ import {
   evaluatePassword,
   sanitizeEvaluationForLog,
   validatePasswordOnServer,
-} from '@universal-password-engine/core';
-import { attachToInput } from 'universal-password-engine';
+} from '@beoman001/core';
+import { attachToInput } from '@beoman001/javascript-sdk';
 import {
   registerUpePasswordField,
   type UpePasswordFieldElement,
-} from '@universal-password-engine/web-component';
+} from '@beoman001/web-component';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { PasswordField } from '@universal-password-engine/react';
+import { PasswordField } from '@beoman001/react';
 import fs from 'node:fs';
 import path from 'node:path';
 

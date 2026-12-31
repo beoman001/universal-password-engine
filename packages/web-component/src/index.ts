@@ -6,7 +6,7 @@ import {
   type PasswordPolicy,
   type PolicyPresetName,
   type StrengthScore,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 
 const SHADOW_STYLES = `
 :host {

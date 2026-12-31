@@ -3,7 +3,7 @@ import {
   createPasswordEngine,
   evaluatePassword,
   POLICY_PRESETS,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 
 describe('Core Password Engine', () => {
   it('handles empty password cleanly', () => {

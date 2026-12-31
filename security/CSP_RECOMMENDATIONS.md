@@ -20,7 +20,7 @@ Content-Security-Policy:
 
 ### Notes for Specific Integrations
 
-- **JavaScript SDK (`universal-password-engine`)**: Works with strict `connect-src 'none'` on standalone evaluation pages. When using custom inline styles injected by default UI helpers, pass a CSP `nonce` or provide your own external stylesheet with `injectStyles: false`.
+- **JavaScript SDK (`@beoman001/javascript-sdk`)**: Works with strict `connect-src 'none'` on standalone evaluation pages. When using custom inline styles injected by default UI helpers, pass a CSP `nonce` or provide your own external stylesheet with `injectStyles: false`.
 - **Web Component (`<upe-password-field>`)**: Uses Shadow DOM with CSS custom properties (`--upe-*`). To comply with strict `style-src` without `'unsafe-inline'`, you can style via adopted stylesheets or pass a `nonce` where supported.
 - **WordPress Plugin**: Ships its JS and CSS locally in `plugins/wordpress/assets/` with zero CDN dependencies. Avoid placing third-party analytics or ad scripts on account registration or password-reset screens.
 

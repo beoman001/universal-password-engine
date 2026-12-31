@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { ref } from 'vue';
-import { UpePasswordField, usePasswordEvaluation } from '@universal-password-engine/vue';
+import { UpePasswordField, usePasswordEvaluation } from '@beoman001/vue';
 
 describe('Vue integration', () => {
   it('evaluates passwords reactively via composable', () => {

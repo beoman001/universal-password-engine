@@ -136,7 +136,7 @@ export function EnginePipelineDiagram() {
         </span>
         <span>
           Raw password strings and zxcvbn matched tokens are stripped inside{' '}
-          <code className="text-cyan-700 dark:text-cyan-300">@universal-password-engine/core</code>{' '}
+          <code className="text-cyan-700 dark:text-cyan-300">@beoman001/core</code>{' '}
           before returning any result object.
         </span>
       </div>

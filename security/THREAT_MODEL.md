@@ -46,7 +46,7 @@ Universal Password Engine (UPE) runs **entirely inside the user's browser** with
 ## 4. Independent Audit Recommendations
 
 Before using UPE in high-assurance or regulated environments:
-1. Commission an independent review of `@universal-password-engine/core` and all bundled third-party dictionaries.
+1. Commission an independent review of `@beoman001/core` and all bundled third-party dictionaries.
 2. Verify reproducible builds and publish npm provenance attestations (`--provenance`).
 3. Audit the host application's server-side validation, password hashing, rate limiting, and session management independently.
 4. Perform penetration testing of the host registration, password reset, and WordPress admin flows.

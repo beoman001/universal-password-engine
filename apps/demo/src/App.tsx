@@ -22,7 +22,7 @@ import {
   type EvaluationResult,
   type PasswordPolicy,
   type PolicyPresetName,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 import { CodeBlock, PasswordChecker } from './components/PasswordChecker';
 import { EnginePipelineDiagram, UpeLogo } from './components/Brand';
 
@@ -226,7 +226,7 @@ function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
     {
       icon: Cpu,
       title: 'One Shared Engine',
-      desc: 'JS SDK, Web Component, React, Vue 3, and WordPress all reuse @universal-password-engine/core.',
+      desc: 'JS SDK, Web Component, React, Vue 3, and WordPress all reuse @beoman001/core.',
     },
     {
       icon: Sparkles,
@@ -251,12 +251,12 @@ function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
   ];
 
   const integrations = [
-    { name: 'JavaScript SDK', pkg: 'universal-password-engine', desc: 'Drop-in form attachment & IIFE bundle.' },
-    { name: 'Web Component', pkg: '@universal-password-engine/web-component', desc: 'Shadow DOM <upe-password-field>.' },
-    { name: 'React', pkg: '@universal-password-engine/react', desc: 'Controlled/uncontrolled <PasswordField> & hook.' },
-    { name: 'Vue 3', pkg: '@universal-password-engine/vue', desc: 'Reactive composable & <UpePasswordField>.' },
+    { name: 'JavaScript SDK', pkg: '@beoman001/javascript-sdk', desc: 'Drop-in form attachment & IIFE bundle.' },
+    { name: 'Web Component', pkg: '@beoman001/web-component', desc: 'Shadow DOM <upe-password-field>.' },
+    { name: 'React', pkg: '@beoman001/react', desc: 'Controlled/uncontrolled <PasswordField> & hook.' },
+    { name: 'Vue 3', pkg: '@beoman001/vue', desc: 'Reactive composable & <UpePasswordField>.' },
     { name: 'WordPress Plugin', pkg: 'plugins/wordpress/', desc: 'Admin settings, shortcode & offline bundle.' },
-    { name: 'Server Helper', pkg: '@universal-password-engine/core', desc: 'Pure backend validator before hashing.' },
+    { name: 'Server Helper', pkg: '@beoman001/core', desc: 'Pure backend validator before hashing.' },
   ];
 
   return (
@@ -396,7 +396,7 @@ function HomePage({ onNavigate }: { onNavigate: (p: Page) => void }) {
           <div className="lg:col-span-7">
             <CodeBlock
               language="ts"
-              code={`import { attachToInput } from 'universal-password-engine';
+              code={`import { attachToInput } from '@beoman001/javascript-sdk';
 
 const handle = attachToInput('#password', {
   policy: { preset: 'SMART', minLength: 12 },
@@ -760,22 +760,22 @@ function DocsPage() {
             <div className="space-y-4">
               <h2 className="text-2xl font-bold dark:text-white">Installation</h2>
               <p className="text-slate-600 dark:text-slate-300">
-                Every adapter reuses <code>@universal-password-engine/core</code> with zero external
+                Every adapter reuses <code>@beoman001/core</code> with zero external
                 network requests.
               </p>
               <CodeBlock
                 language="bash"
                 code={`# JavaScript SDK (browser & Node)
-npm install universal-password-engine
+npm install @beoman001/javascript-sdk@next
 
 # Framework-independent Web Component
-npm install @universal-password-engine/web-component
+npm install @beoman001/web-component
 
 # React hook & component
-npm install @universal-password-engine/react
+npm install @beoman001/react
 
 # Vue 3 composable & component
-npm install @universal-password-engine/vue`}
+npm install @beoman001/vue`}
               />
             </div>
           )}
@@ -785,7 +785,7 @@ npm install @universal-password-engine/vue`}
               <h2 className="text-2xl font-bold dark:text-white">JavaScript SDK</h2>
               <CodeBlock
                 language="ts"
-                code={`import { attachToInput } from 'universal-password-engine';
+                code={`import { attachToInput } from '@beoman001/javascript-sdk';
 
 const instance = attachToInput('#signup-password', {
   policy: {
@@ -833,7 +833,7 @@ instance.destroy();`}
               <CodeBlock
                 language="tsx"
                 code={`import { useState } from 'react';
-import { PasswordField } from '@universal-password-engine/react';
+import { PasswordField } from '@beoman001/react';
 
 export function SignupPassword() {
   const [password, setPassword] = useState('');
@@ -857,7 +857,7 @@ export function SignupPassword() {
                 language="vue"
                 code={`<script setup lang="ts">
 import { ref } from 'vue';
-import { UpePasswordField } from '@universal-password-engine/vue';
+import { UpePasswordField } from '@beoman001/vue';
 const password = ref('');
 </script>
 <template>
@@ -894,7 +894,7 @@ const password = ref('');
                 code={`import {
   createServerPolicyValidator,
   sanitizeEvaluationForLog,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 
 const validator = createServerPolicyValidator({ preset: 'SMART', minLength: 12 });
 const check = validator.validate(rawPassword, { userInputs: [emailLocalPart] });
@@ -961,7 +961,7 @@ if (!check.accepted) {
             <div className="space-y-4">
               <h2 className="text-2xl font-bold dark:text-white">Privacy Architecture</h2>
               <p className="text-slate-600 dark:text-slate-300">
-                <code>@universal-password-engine/core</code> enforces ESLint bans on{' '}
+                <code>@beoman001/core</code> enforces ESLint bans on{' '}
                 <code>fetch</code>, <code>XMLHttpRequest</code>, <code>WebSocket</code>,{' '}
                 <code>EventSource</code>, <code>navigator.sendBeacon</code>,{' '}
                 <code>localStorage</code>, <code>sessionStorage</code>, <code>indexedDB</code>,{' '}

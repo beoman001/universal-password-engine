@@ -47,13 +47,13 @@ importers:
 
   apps/demo:
     dependencies:
-      '@universal-password-engine/core':
+      '@beoman001/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@universal-password-engine/react':
+      '@beoman001/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@universal-password-engine/web-component':
+      '@beoman001/web-component':
         specifier: workspace:*
         version: link:../../packages/web-component
       lucide-react:
@@ -87,7 +87,7 @@ importers:
 
   apps/documentation:
     dependencies:
-      '@universal-password-engine/core':
+      '@beoman001/core':
         specifier: workspace:*
         version: link:../../packages/core
       lucide-react:
@@ -133,13 +133,13 @@ importers:
 
   packages/javascript-sdk:
     dependencies:
-      '@universal-password-engine/core':
+      '@beoman001/core':
         specifier: workspace:*
         version: link:../core
 
   packages/react:
     dependencies:
-      '@universal-password-engine/core':
+      '@beoman001/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -152,7 +152,7 @@ importers:
 
   packages/vue:
     dependencies:
-      '@universal-password-engine/core':
+      '@beoman001/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -162,7 +162,7 @@ importers:
 
   packages/web-component:
     dependencies:
-      '@universal-password-engine/core':
+      '@beoman001/core':
         specifier: workspace:*
         version: link:../core
 

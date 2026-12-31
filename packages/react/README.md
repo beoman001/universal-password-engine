@@ -1,6 +1,6 @@
-# @universal-password-engine/react
+# @beoman001/react
 
-Accessible React hook (`usePasswordEvaluation`) and component (`<PasswordField>`) powered by `@universal-password-engine/core`.
+Accessible React hook (`usePasswordEvaluation`) and component (`<PasswordField>`) powered by `@beoman001/core`.
 
 - Supports controlled (`value` + `onChange`) and uncontrolled (`defaultValue`) usage.
 - Stable `onEvaluate` callback ref and memoized context.
@@ -9,14 +9,14 @@ Accessible React hook (`usePasswordEvaluation`) and component (`<PasswordField>`
 ## Install
 
 ```bash
-npm install @universal-password-engine/react@next
+npm install @beoman001/react@next
 ```
 
 ## Usage
 
 ```tsx
 import { useState } from 'react';
-import { PasswordField } from '@universal-password-engine/react';
+import { PasswordField } from '@beoman001/react';
 
 export function SignupPassword() {
   const [password, setPassword] = useState('');

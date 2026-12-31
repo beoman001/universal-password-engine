@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createPasswordEngine, evaluatePassword } from '@universal-password-engine/core';
-import { attachToInput } from 'universal-password-engine';
-import '@universal-password-engine/web-component';
+import { createPasswordEngine, evaluatePassword } from '@beoman001/core';
+import { attachToInput } from '@beoman001/javascript-sdk';
+import '@beoman001/web-component';
 
 describe('Privacy Guarantees', () => {
   afterEach(() => {

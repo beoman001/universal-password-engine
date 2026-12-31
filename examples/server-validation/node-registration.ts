@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import {
   createServerPolicyValidator,
   sanitizeEvaluationForLog,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 
 const scrypt = promisify(scryptCallback);
 

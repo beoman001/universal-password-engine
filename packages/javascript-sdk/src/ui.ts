@@ -1,4 +1,4 @@
-import type { EvaluationResult, StrengthLabel } from '@universal-password-engine/core';
+import type { EvaluationResult, StrengthLabel } from '@beoman001/core';
 
 export interface UpeTheme {
   fontFamily?: string;

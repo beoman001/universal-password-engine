@@ -14,7 +14,7 @@ import {
   type EvaluationResult,
   type PasswordPolicy,
   type PolicyPresetName,
-} from '@universal-password-engine/react';
+} from '@beoman001/react';
 
 interface PasswordCheckerProps {
   policy: PasswordPolicy | PolicyPresetName;

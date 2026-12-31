@@ -8,7 +8,7 @@ import {
   type PasswordEngine,
   type PasswordPolicy,
   type PolicyPresetName,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 import {
   applyThemeVariables,
   buildWidgetDom,
@@ -272,4 +272,4 @@ export type {
   StrengthLabel,
   StrengthScore,
   WeaknessCode,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';

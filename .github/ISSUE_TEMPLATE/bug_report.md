@@ -9,11 +9,11 @@ labels: bug
 Describe the bug clearly and concisely.
 
 ## Affected Package(s)
-- [ ] `@universal-password-engine/core`
-- [ ] `universal-password-engine` (JavaScript SDK)
-- [ ] `@universal-password-engine/web-component`
-- [ ] `@universal-password-engine/react`
-- [ ] `@universal-password-engine/vue`
+- [ ] `@beoman001/core`
+- [ ] `@beoman001/javascript-sdk` (JavaScript SDK)
+- [ ] `@beoman001/web-component`
+- [ ] `@beoman001/react`
+- [ ] `@beoman001/vue`
 - [ ] WordPress plugin
 - [ ] Demo / Documentation site
 

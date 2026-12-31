@@ -11,9 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@universal-password-engine/core": "workspace:*",
-    "@universal-password-engine/react": "workspace:*",
-    "@universal-password-engine/web-component": "workspace:*",
+    "@beoman001/core": "workspace:*",
+    "@beoman001/react": "workspace:*",
+    "@beoman001/web-component": "workspace:*",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

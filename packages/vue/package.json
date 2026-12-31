@@ -1,5 +1,5 @@
 {
-  "name": "@universal-password-engine/vue",
+  "name": "@beoman001/vue",
   "version": "1.0.0-rc.1",
   "description": "Vue 3 composables and accessible components powered by Universal Password Engine.",
   "license": "MIT",
@@ -42,7 +42,7 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@universal-password-engine/core": "workspace:*"
+    "@beoman001/core": "workspace:*"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

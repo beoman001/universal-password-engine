@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { PasswordField, type EvaluationResult } from '@universal-password-engine/react';
+import { PasswordField, type EvaluationResult } from '@beoman001/react';
 
 export function ReactPasswordFormExample() {
   const [password, setPassword] = useState('');

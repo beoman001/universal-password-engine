@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { UpePasswordField, type EvaluationResult } from '@universal-password-engine/vue';
+import { UpePasswordField, type EvaluationResult } from '@beoman001/vue';
 
 const password = ref('');
 const isValid = ref(false);

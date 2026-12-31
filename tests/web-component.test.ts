@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   registerUpePasswordField,
   type UpePasswordFieldElement,
-} from '@universal-password-engine/web-component';
+} from '@beoman001/web-component';
 
 describe('Web Component (<upe-password-field>)', () => {
   afterEach(() => {

@@ -1,6 +1,6 @@
-# @universal-password-engine/web-component
+# @beoman001/web-component
 
-Framework-independent accessible `<upe-password-field>` Web Component powered by `@universal-password-engine/core`.
+Framework-independent accessible `<upe-password-field>` Web Component powered by `@beoman001/core`.
 
 - Shadow DOM with `delegatesFocus` and `ElementInternals` form participation.
 - Zero network calls, zero password storage, sanitized `upe-evaluate` event detail.
@@ -9,7 +9,7 @@ Framework-independent accessible `<upe-password-field>` Web Component powered by
 ## Install
 
 ```bash
-npm install @universal-password-engine/web-component@next
+npm install @beoman001/web-component@next
 ```
 
 ## Usage

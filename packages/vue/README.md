@@ -1,14 +1,14 @@
-# @universal-password-engine/vue
+# @beoman001/vue
 
-Accessible Vue 3 composable (`usePasswordEvaluation`) and component (`<UpePasswordField>`) powered by `@universal-password-engine/core`.
+Accessible Vue 3 composable (`usePasswordEvaluation`) and component (`<UpePasswordField>`) powered by `@beoman001/core`.
 
-- Reuses `@universal-password-engine/core` with zero duplicated logic.
+- Reuses `@beoman001/core` with zero duplicated logic.
 - Zero network calls, zero password storage, sanitized `evaluate` event payload.
 
 ## Install
 
 ```bash
-npm install @universal-password-engine/vue@next
+npm install @beoman001/vue@next
 ```
 
 ## Usage
@@ -16,7 +16,7 @@ npm install @universal-password-engine/vue@next
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { UpePasswordField } from '@universal-password-engine/vue';
+import { UpePasswordField } from '@beoman001/vue';
 const password = ref('');
 </script>
 

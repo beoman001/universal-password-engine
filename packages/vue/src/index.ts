@@ -17,7 +17,7 @@ import {
   type NormalizedPolicy,
   type PasswordPolicy,
   type PolicyPresetName,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 
 export interface UsePasswordEvaluationOptions {
   policy?: MaybeRefOrGetter<PasswordPolicy | PolicyPresetName | undefined>;
@@ -26,7 +26,7 @@ export interface UsePasswordEvaluationOptions {
 }
 
 /**
- * Vue 3 composable that evaluates passwords locally using @universal-password-engine/core.
+ * Vue 3 composable that evaluates passwords locally using @beoman001/core.
  * Never retains, logs, or transmits passwords.
  */
 export function usePasswordEvaluation(
@@ -64,7 +64,7 @@ const TIER_COLORS: Record<EvaluationResult['strengthLabel'], string> = {
 let vueFieldCounter = 0;
 
 /**
- * Accessible Vue 3 password field component powered by @universal-password-engine/core.
+ * Accessible Vue 3 password field component powered by @beoman001/core.
  */
 export const UpePasswordField = defineComponent({
   name: 'UpePasswordField',

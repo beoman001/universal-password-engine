@@ -6,15 +6,15 @@ Universal Password Engine (UPE) is an open-source, privacy-first password-qualit
 
 ## Features
 
-- **Single Shared Core (`@universal-password-engine/core`)** — deterministic local evaluation powered by `@zxcvbn-ts/core` (MIT) with sanitized, password-free diagnostics.
+- **Single Shared Core (`@beoman001/core`)** — deterministic local evaluation powered by `@zxcvbn-ts/core` (MIT) with sanitized, password-free diagnostics.
 - **Zero-Network Privacy Architecture** — never sends passwords to servers, never stores them in databases/localStorage/sessionStorage/cookies, never logs them, and strips all matched substrings from results.
 - **Policy Presets & Smart Mode** — `BASIC`, `STANDARD`, `ADVANCED`, and `SMART` (prioritizes length, unpredictability, and multi-word passphrases over forced symbol rules).
 - **Configurable Rules** — min/max length, uppercase, lowercase, numbers, special chars, space allowance, allowed/forbidden character sets, common passwords, repeated characters, sequential/keyboard patterns, dictionary weakness, passphrase support, custom banned words, and acceptance thresholds.
 - **Multi-Platform Integrations**:
   - **JavaScript SDK** (`universal-password-engine`)
-  - **Web Component** (`@universal-password-engine/web-component` — `<upe-password-field>`)
-  - **React** (`@universal-password-engine/react`)
-  - **Vue 3** (`@universal-password-engine/vue`)
+  - **Web Component** (`@beoman001/web-component` — `<upe-password-field>`)
+  - **React** (`@beoman001/react`)
+  - **Vue 3** (`@beoman001/vue`)
   - **WordPress Plugin** (`plugins/wordpress/` + distributable ZIP)
 - **Accessibility** — targets WCAG 2.2 AA (keyboard navigation, ARIA live announcements, labels, non-color-only indicators, reduced-motion support).
 - **Demo & Documentation Apps** — minimalist React + TypeScript + Tailwind CSS + Lucide apps with light/dark mode.
@@ -27,11 +27,11 @@ universal-password-engine/
 │   ├── demo/                 # Public interactive demo website
 │   └── documentation/        # Standalone developer docs portal
 ├── packages/
-│   ├── core/                 # @universal-password-engine/core (shared engine)
+│   ├── core/                 # @beoman001/core (shared engine)
 │   ├── javascript-sdk/       # universal-password-engine (drop-in SDK + IIFE bundle)
-│   ├── web-component/        # @universal-password-engine/web-component (<upe-password-field>)
-│   ├── react/                # @universal-password-engine/react
-│   └── vue/                  # @universal-password-engine/vue
+│   ├── web-component/        # @beoman001/web-component (<upe-password-field>)
+│   ├── react/                # @beoman001/react
+│   └── vue/                  # @beoman001/vue
 ├── plugins/
 │   └── wordpress/            # WordPress plugin + offline bundled engine + ZIP packager
 ├── examples/                 # Standalone HTML, Web Component, React, and Vue examples
@@ -50,16 +50,16 @@ universal-password-engine/
 
 ```bash
 # JavaScript SDK
-npm install universal-password-engine
+npm install @beoman001/javascript-sdk@next
 
 # Web Component
-npm install @universal-password-engine/web-component
+npm install @beoman001/web-component
 
 # React
-npm install @universal-password-engine/react
+npm install @beoman001/react
 
 # Vue 3
-npm install @universal-password-engine/vue
+npm install @beoman001/vue
 ```
 
 ## Quick Start
@@ -67,7 +67,7 @@ npm install @universal-password-engine/vue
 ### Core Engine
 
 ```ts
-import { createPasswordEngine } from '@universal-password-engine/core';
+import { createPasswordEngine } from '@beoman001/core';
 
 const engine = createPasswordEngine('SMART');
 const result = engine.evaluate(candidatePassword);
@@ -78,7 +78,7 @@ console.log(result.valid, result.strengthTitle, result.privacy);
 ### JavaScript SDK (Plain HTML / JS)
 
 ```ts
-import { attachToInput } from 'universal-password-engine';
+import { attachToInput } from '@beoman001/javascript-sdk';
 
 const handle = attachToInput('#password', {
   policy: { preset: 'STANDARD', minLength: 12 },
@@ -100,7 +100,7 @@ const handle = attachToInput('#password', {
 
 ```tsx
 import { useState } from 'react';
-import { PasswordField } from '@universal-password-engine/react';
+import { PasswordField } from '@beoman001/react';
 
 export function SignupField() {
   const [password, setPassword] = useState('');
@@ -113,7 +113,7 @@ export function SignupField() {
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { UpePasswordField } from '@universal-password-engine/vue';
+import { UpePasswordField } from '@beoman001/vue';
 const password = ref('');
 </script>
 
@@ -134,7 +134,7 @@ const password = ref('');
 Client-side evaluation is UX only. Run policy validation independently on **your own backend** before hashing with Argon2id, scrypt, or bcrypt — UPE never hosts an API or receives passwords:
 
 ```ts
-import { createServerPolicyValidator, sanitizeEvaluationForLog } from '@universal-password-engine/core';
+import { createServerPolicyValidator, sanitizeEvaluationForLog } from '@beoman001/core';
 
 const validator = createServerPolicyValidator({ preset: 'SMART', minLength: 12 });
 const check = validator.validate(rawPassword, { userInputs: [emailLocalPart] });
@@ -192,11 +192,11 @@ git push -u origin main
 3. Verify builds and tests pass, then publish with provenance:
 
 ```bash
-pnpm --filter @universal-password-engine/core publish --access public --provenance
-pnpm --filter universal-password-engine publish --access public --provenance
-pnpm --filter @universal-password-engine/web-component publish --access public --provenance
-pnpm --filter @universal-password-engine/react publish --access public --provenance
-pnpm --filter @universal-password-engine/vue publish --access public --provenance
+pnpm --filter @beoman001/core publish --access public --provenance
+pnpm --filter @beoman001/javascript-sdk publish --access public --provenance
+pnpm --filter @beoman001/web-component publish --access public --provenance
+pnpm --filter @beoman001/react publish --access public --provenance
+pnpm --filter @beoman001/vue publish --access public --provenance
 ```
 
 ## Verification Notes

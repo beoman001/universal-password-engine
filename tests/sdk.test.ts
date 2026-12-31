@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { attachToInput, UniversalPasswordSDK } from 'universal-password-engine';
+import { attachToInput, UniversalPasswordSDK } from '@beoman001/javascript-sdk';
 
 describe('JavaScript SDK', () => {
   afterEach(() => {

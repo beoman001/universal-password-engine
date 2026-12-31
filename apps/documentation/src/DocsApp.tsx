@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { BookOpen, Check, Copy, Lock, ShieldCheck } from 'lucide-react';
-import { POLICY_PRESETS } from '@universal-password-engine/core';
+import { POLICY_PRESETS } from '@beoman001/core';
 
 const DOC_TOPICS = [
   {
     id: 'quickstart',
     title: 'Quick Start',
     body: 'Install the SDK or framework adapter, choose a preset (BASIC, STANDARD, ADVANCED, or SMART), and evaluate passwords locally in browser memory.',
-    snippet: `npm install universal-password-engine\n\nimport { createPasswordEngine } from 'universal-password-engine';\nconst engine = createPasswordEngine('SMART');\nconst result = engine.evaluate(candidatePassword);`,
+    snippet: `npm install @beoman001/javascript-sdk@next\n\nimport { createPasswordEngine } from '@beoman001/javascript-sdk';\nconst engine = createPasswordEngine('SMART');\nconst result = engine.evaluate(candidatePassword);`,
   },
   {
     id: 'presets',
@@ -25,7 +25,7 @@ const DOC_TOPICS = [
     id: 'server',
     title: 'Server-Side Validation',
     body: 'Always enforce policies on your own backend before hashing with Argon2id, scrypt, or bcrypt. UPE never hosts an API or receives passwords.',
-    snippet: `import { createServerPolicyValidator, sanitizeEvaluationForLog } from '@universal-password-engine/core';\n\nconst validator = createServerPolicyValidator('SMART');\nconst check = validator.validate(rawPassword);\nif (!check.accepted) return sanitizeEvaluationForLog(check.evaluation);`,
+    snippet: `import { createServerPolicyValidator, sanitizeEvaluationForLog } from '@beoman001/core';\n\nconst validator = createServerPolicyValidator('SMART');\nconst check = validator.validate(rawPassword);\nif (!check.accepted) return sanitizeEvaluationForLog(check.evaluation);`,
   },
   {
     id: 'wordpress',

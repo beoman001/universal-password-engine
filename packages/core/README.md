@@ -1,4 +1,4 @@
-# @universal-password-engine/core
+# @beoman001/core
 
 Zero-network, privacy-first local password-quality evaluation core engine powering Universal Password Engine (UPE).
 
@@ -10,13 +10,13 @@ Zero-network, privacy-first local password-quality evaluation core engine poweri
 ## Install
 
 ```bash
-npm install @universal-password-engine/core@next
+npm install @beoman001/core@next
 ```
 
 ## Usage
 
 ```ts
-import { createPasswordEngine } from '@universal-password-engine/core';
+import { createPasswordEngine } from '@beoman001/core';
 
 const engine = createPasswordEngine('SMART');
 const result = engine.evaluate(candidatePassword);

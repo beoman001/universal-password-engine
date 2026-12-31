@@ -6,7 +6,7 @@ import {
   type NormalizedPolicy,
   type PasswordPolicy,
   type PolicyPresetName,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 
 export interface UsePasswordEvaluationOptions {
   policy?: PasswordPolicy | PolicyPresetName;
@@ -97,7 +97,7 @@ const TIER_COLORS: Record<EvaluationResult['strengthLabel'], string> = {
 };
 
 /**
- * Accessible React password input component powered by @universal-password-engine/core.
+ * Accessible React password input component powered by @beoman001/core.
  * Supports both controlled (`value` + `onChange`) and uncontrolled (`defaultValue`) usage.
  */
 export function PasswordField({
@@ -334,11 +334,11 @@ export {
   createPasswordEngine,
   evaluatePassword,
   POLICY_PRESETS,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';
 export type {
   EvaluationContext,
   EvaluationResult,
   NormalizedPolicy,
   PasswordPolicy,
   PolicyPresetName,
-} from '@universal-password-engine/core';
+} from '@beoman001/core';

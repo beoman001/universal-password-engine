@@ -119,8 +119,8 @@ jobs:
         run: |
           TAG="${{ steps.tag.outputs.dist_tag }}"
           echo "Publishing with dist-tag: $TAG"
-          pnpm --filter @universal-password-engine/core publish --access public --no-git-checks --provenance --tag "$TAG"
-          pnpm --filter universal-password-engine publish --access public --no-git-checks --provenance --tag "$TAG"
-          pnpm --filter @universal-password-engine/web-component publish --access public --no-git-checks --provenance --tag "$TAG"
-          pnpm --filter @universal-password-engine/react publish --access public --no-git-checks --provenance --tag "$TAG"
-          pnpm --filter @universal-password-engine/vue publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @beoman001/core publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @beoman001/javascript-sdk publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @beoman001/web-component publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @beoman001/react publish --access public --no-git-checks --provenance --tag "$TAG"
+          pnpm --filter @beoman001/vue publish --access public --no-git-checks --provenance --tag "$TAG"
