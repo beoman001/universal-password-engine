@@ -87,7 +87,7 @@ export function App() {
       </a>
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 upe-glass dark:border-white/[0.08] dark:bg-[#03060d]/80">
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 upe-glass dark:border-white/[0.08] dark:bg-[#03060d]/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
