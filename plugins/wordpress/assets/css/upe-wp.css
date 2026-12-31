@@ -1,0 +1,12 @@
+.upe-wp-shortcode-wrap {
+  max-width: 32rem;
+  margin: 1rem 0;
+}
+
+.upe-wp-shortcode-wrap upe-password-field {
+  --upe-radius: 0.5rem;
+}
+
+#resetpassform .upe-widget {
+  margin-bottom: 1rem;
+}

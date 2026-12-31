@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Test
+        run: pnpm run test
+
+      - name: Build packages, apps, and sync WordPress assets
+        run: pnpm run build
+
+      - name: Package WordPress plugin ZIP
+        run: pnpm run package:wordpress
+
+      - name: Dependency audit
+        run: pnpm audit --audit-level=high
+
+      - name: Upload WordPress plugin artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: universal-password-engine-wordpress
+          path: plugins/wordpress/dist/universal-password-engine.zip
+
+  php-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Lint WordPress PHP files
+        run: find plugins/wordpress -name '*.php' -print0 | xargs -0 -n1 php -l

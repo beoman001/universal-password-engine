@@ -1,0 +1,29 @@
+{
+  "name": "@universal-password-engine/demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public demonstration website for Universal Password Engine.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@universal-password-engine/core": "workspace:*",
+    "@universal-password-engine/react": "workspace:*",
+    "@universal-password-engine/web-component": "workspace:*",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "vite": "^6.2.0"
+  }
+}

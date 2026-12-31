@@ -1,0 +1,42 @@
+{
+  "name": "universal-password-engine-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One Engine. Every Website. Better Password Experiences.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/* run build && pnpm --filter @universal-password-engine/demo run build && pnpm --filter @universal-password-engine/documentation run build && pnpm run sync:wordpress-assets",
+    "build:packages": "pnpm -r --filter ./packages/* run build",
+    "build:demo": "pnpm --filter @universal-password-engine/demo run build",
+    "build:docs": "pnpm --filter @universal-password-engine/documentation run build",
+    "dev": "pnpm --filter @universal-password-engine/demo run dev",
+    "dev:docs": "pnpm --filter @universal-password-engine/documentation run dev",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit:deps": "pnpm audit --audit-level=high",
+    "sync:wordpress-assets": "node scripts/sync-wordpress-assets.mjs",
+    "package:wordpress": "node scripts/package-wordpress.mjs",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.14.0",
+    "@vue/test-utils": "^2.4.6",
+    "eslint": "^9.21.0",
+    "globals": "^16.0.0",
+    "jsdom": "^26.0.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^3.1.1"
+  }
+}

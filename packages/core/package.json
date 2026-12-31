@@ -1,0 +1,50 @@
+{
+  "name": "@universal-password-engine/core",
+  "version": "1.0.0",
+  "description": "Zero-network, privacy-first local password-quality evaluation core engine.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "password",
+    "password-strength",
+    "privacy",
+    "security",
+    "passphrase",
+    "zxcvbn"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/universal-password-engine/universal-password-engine.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/universal-password-engine/universal-password-engine#readme",
+  "bugs": {
+    "url": "https://github.com/universal-password-engine/universal-password-engine/issues"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@zxcvbn-ts/core": "4.3.0",
+    "@zxcvbn-ts/language-common": "4.2.0",
+    "@zxcvbn-ts/language-en": "4.1.2"
+  }
+}

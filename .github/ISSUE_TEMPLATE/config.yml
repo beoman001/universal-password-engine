@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability
+    url: https://github.com/universal-password-engine/universal-password-engine/blob/main/SECURITY.md
+    about: Do not disclose security vulnerabilities in public issues. Follow SECURITY.md.

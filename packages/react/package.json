@@ -1,0 +1,53 @@
+{
+  "name": "@universal-password-engine/react",
+  "version": "1.0.0",
+  "description": "React hooks and accessible components powered by Universal Password Engine.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "react",
+    "password",
+    "password-strength",
+    "privacy",
+    "accessibility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/universal-password-engine/universal-password-engine.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/universal-password-engine/universal-password-engine#readme",
+  "bugs": {
+    "url": "https://github.com/universal-password-engine/universal-password-engine/issues"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format esm,cjs --dts --clean --sourcemap --external react",
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@universal-password-engine/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "react": "^19.0.0"
+  }
+}

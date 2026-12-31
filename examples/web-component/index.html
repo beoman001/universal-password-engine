@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPE Web Component Example</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+      button { margin-top: 1rem; padding: 0.65rem 1.25rem; border: none; border-radius: 0.5rem; background: #0f766e; color: white; font-weight: 600; cursor: pointer; }
+      pre { margin-top: 1rem; padding: 0.75rem; border-radius: 0.5rem; background: #18181b; color: #f4f4f5; font-size: 0.75rem; overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Web Component Example</h1>
+    <form id="demo-form" method="post">
+      <upe-password-field
+        id="pw"
+        name="password"
+        label="New password"
+        preset="SMART"
+        min-length="12"
+        required
+        data-theme="light"
+      ></upe-password-field>
+      <button type="submit">Validate</button>
+    </form>
+    <pre id="event-output">Type a password to inspect the sanitized event payload…</pre>
+
+    <script src="../../packages/web-component/dist/index.global.js"></script>
+    <script>
+      const field = document.getElementById('pw');
+      const output = document.getElementById('event-output');
+      field.addEventListener('upe-evaluate', (event) => {
+        output.textContent = JSON.stringify(
+          {
+            valid: event.detail.valid,
+            strengthTitle: event.detail.strengthTitle,
+            weaknessCodes: event.detail.weaknessCodes,
+            privacy: event.detail.privacy,
+          },
+          null,
+          2
+        );
+      });
+      document.getElementById('demo-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        alert('Form passed local validation (demo only).');
+      });
+    </script>
+  </body>
+</html>
