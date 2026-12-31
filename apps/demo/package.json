@@ -14,7 +14,7 @@
     "@beoman001/core": "workspace:*",
     "@beoman001/react": "workspace:*",
     "@beoman001/web-component": "workspace:*",
-    "lucide-react": "^0.475.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
