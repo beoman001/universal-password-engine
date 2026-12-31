@@ -28,7 +28,7 @@ import { EnginePipelineDiagram, UpeLogo } from './components/Brand';
 
 type Page = 'home' | 'demo' | 'docs' | 'about';
 
-const REPO_URL = 'https://github.com/universal-password-engine/universal-password-engine';
+const REPO_URL = 'https://github.com/beoman001/universal-password-engine';
 
 const NAV_ITEMS: { id: Page; label: string }[] = [
   { id: 'home', label: 'Overview' },

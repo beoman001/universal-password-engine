@@ -31,12 +31,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/universal-password-engine/universal-password-engine.git",
+    "url": "https://github.com/beoman001/universal-password-engine.git",
     "directory": "packages/javascript-sdk"
   },
-  "homepage": "https://github.com/universal-password-engine/universal-password-engine#readme",
+  "homepage": "https://github.com/beoman001/universal-password-engine#readme",
   "bugs": {
-    "url": "https://github.com/universal-password-engine/universal-password-engine/issues"
+    "url": "https://github.com/beoman001/universal-password-engine/issues"
   },
   "scripts": {
     "build": "tsup",

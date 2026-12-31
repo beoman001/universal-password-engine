@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Universal Password Engine
- * Plugin URI:        https://github.com/universal-password-engine/universal-password-engine
+ * Plugin URI:        https://github.com/beoman001/universal-password-engine
  * Description:       Privacy-first, local-only password-quality evaluation for WordPress forms and shortcodes. No passwords are ever transmitted, logged, or stored by this plugin.
  * Version:           1.0.0
  * Requires at least: 6.0
